@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
@@ -9,9 +9,16 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <AssemblyVersion>$(Version)</AssemblyVersion>
-        <FileVersion>$(Version)</FileVersion>
-        <Version>24.10.$([System.DateTime]::UtcNow.Date.Subtract($([System.DateTime]::Parse("2024-02-07"))).TotalDays).$([System.Math]::Floor($([System.DateTime]::UtcNow.TimeOfDay.TotalMinutes)))</Version>
+        <!--
+            M0: the package version may be pinned from the command line with
+            `-p:CheeseVersion=<numeric version>` so that a source build is reproducible.
+            Without an explicit value the historic time-derived version is used.
+        -->
+        <CheeseVersion Condition="'$(CheeseVersion)' == ''">24.10.$([System.DateTime]::UtcNow.Date.Subtract($([System.DateTime]::Parse("2024-02-07"))).TotalDays).$([System.Math]::Floor($([System.DateTime]::UtcNow.TimeOfDay.TotalMinutes)))</CheeseVersion>
+        <Version>$(CheeseVersion)</Version>
+        <AssemblyVersion>$(CheeseVersion)</AssemblyVersion>
+        <FileVersion>$(CheeseVersion)</FileVersion>
+        <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     </PropertyGroup>
 
     <PropertyGroup>

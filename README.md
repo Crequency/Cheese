@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <a href="#" target="_blank" rel="noopener noreferrer">
     <img width="128" src="https://raw.githubusercontent.com/Crequency/Cheese/main/Cheese/icon.png" alt="Cheese Logo"/>
   </a>
@@ -38,6 +38,26 @@ dotnet tool update cheese --global
 ```
 
 ## Usage
+
+### M0 workspace commands
+
+Starting with the KitX Relaunch M0 work, Cheese provides seven workspace commands that are driven by `.cheese/workspace.json`:
+
+```shell
+cheese init        # create a missing .cheese/workspace.json; never overwrites existing files
+cheese bootstrap   # probe declared toolchains; run declared install steps for missing ones
+cheese restore     # run restore steps; fail if a declared lockfile is missing or changes
+cheese check       # tool + lockfile + static check steps, for local and CI use
+cheese build       # run build steps and verify declared artifacts
+cheese test        # run test steps; non-zero on the first failing step
+cheese clean       # remove only the build outputs registered in workspace.json
+```
+
+Run them from the workspace root (or any subdirectory). Exit codes: `0` success, `2` usage/config error, `3` toolchain problem, `4` a step returned non-zero, `5` lockfile missing/drifted, `6` artifact missing. `--dry-run` prints what would happen without doing it.
+
+The contract, schema and first-install instructions are in [Specification/M0/WorkspaceCommands.md](Specification/M0/WorkspaceCommands.md). The nuget.org package (latest 24.10.233.79) predates these commands; build the tool from a pinned source checkout with `scripts/install-cheese.ps1` (or `scripts/install-cheese.sh`).
+
+The `setup`, `scripts` and `reference` sections below describe the older commands; they remain available but do not read `workspace.json`. The older `init` design paragraph below is superseded by the M0 `init` above (the current code never cloned a repository).
 
 ### Initialize (In Design)
 
